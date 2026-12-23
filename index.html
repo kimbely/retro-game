@@ -119,15 +119,31 @@
     var u;
     try { u = new URL(raw); } catch (e) { return; }
     recapLink.href = u.href;
-    outIos.href = 'x-safari-https://' + u.host + u.pathname + u.search + u.hash;
-    outAndroid.href = 'intent://' + u.host + u.pathname + u.search + u.hash +
-      '#Intent;scheme=https;action=android.intent.action.VIEW;S.browser_fallback_url=' + encodeURIComponent(u.href) + ';end';
+    // 跳出時不直接開年度回顧網址（www 是 app 的 Universal Link，點了可能被 app 接走），
+    // 改開本頁並帶 go 參數，由外部瀏覽器載入後再自動轉址。
+    var hop = location.origin + location.pathname + '?go=' + encodeURIComponent(u.href);
+    var h = new URL(hop);
+    outIos.href = 'x-safari-https://' + h.host + h.pathname + h.search;
+    outAndroid.href = 'intent://' + h.host + h.pathname + h.search +
+      '#Intent;scheme=https;action=android.intent.action.VIEW;S.browser_fallback_url=' + encodeURIComponent(hop) + ';end';
   }
   recapInput.addEventListener('input', refresh);
   refresh();
 
   if (isIOS) { outIos.style.display = 'block'; outNone.style.display = 'none'; }
   if (isAndroid) { outAndroid.style.display = 'block'; outNone.style.display = 'none'; }
+
+  // 在外部瀏覽器（非 Facebook 內建）帶 go 參數載入時，自動轉址到年度回顧頁。
+  // 只允許 linetv.tw 網域，避免變成開放轉址。
+  (function () {
+    if (inFB) return;
+    var go = new URLSearchParams(location.search).get('go');
+    if (!go) return;
+    try {
+      var g = new URL(go);
+      if (g.protocol === 'https:' && /(^|\.)linetv\.tw$/.test(g.hostname)) location.replace(g.href);
+    } catch (e) {}
+  })();
 
   var logEl = document.getElementById('log');
   function log(msg) {
