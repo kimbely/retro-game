@@ -12,10 +12,10 @@
 <meta property="og:url" content="https://REPLACE_WITH_YOUR_HOST/index.html" />
 
 <!-- Facebook App Links：預設用已知能開的 13194；測 beta 版時把 scheme 換成 linetv-beta -->
-<meta property="al:ios:url" content="safari://" />
+<meta property="al:ios:url" content="linetv://drama/13194" />
 <meta property="al:ios:app_store_id" content="REPLACE_WITH_APP_STORE_ID" />
 <meta property="al:ios:app_name" content="LINE TV" />
-<meta property="al:android:url" content="safari://" />
+<meta property="al:android:url" content="linetv://drama/13194" />
 <meta property="al:android:package" content="com.chocolabs.app.chocotv" />
 <meta property="al:android:app_name" content="LINE TV" />
 <meta property="al:web:url" content="https://www.linetv.tw/drama/13194" />
@@ -25,10 +25,12 @@
   a.btn { display: block; padding: 14px; margin: 10px 0; background: #00c473; color: #fff; text-align: center; border-radius: 8px; text-decoration: none; }
   a.btn.alt { background: #555; }
   a.btn.ul { background: #0a6cff; }
+  a.btn.out { background: #e67e22; }
   code { background: #eee; padding: 2px 4px; border-radius: 4px; word-break: break-all; }
   #env { background: #f5f5f5; padding: 10px; border-radius: 8px; font-size: 14px; white-space: pre-wrap; word-break: break-all; }
   #fbwarn { display: none; background: #fff3cd; border: 1px solid #ffc107; padding: 10px; border-radius: 8px; margin: 12px 0; }
   #log { background: #111; color: #0f0; padding: 10px; border-radius: 8px; font-size: 13px; min-height: 40px; white-space: pre-wrap; }
+  .note { font-size: 14px; color: #666; }
 </style>
 </head>
 <body>
@@ -37,25 +39,34 @@
 <p>目前環境：</p>
 <div id="env"></div>
 <div id="fbwarn">
-  你正在 Facebook 內建瀏覽器。自訂 scheme（<code>safari://</code>）在這裡常常沒反應，
-  請改點「Universal Link」按鈕，或用右上角選單選「在瀏覽器中開啟」。
+  你正在 Facebook 內建瀏覽器。自訂 scheme（<code>linetv://</code>）在這裡常常沒反應，
+  請先試第 1 區「跳出內建瀏覽器」，或用右上角選單選「在瀏覽器中開啟」。
 </div>
 
-<h2>1. Universal Link（https，建議從 Facebook 用這個）</h2>
+<h2>1. 跳出內建瀏覽器（依平台自動顯示）</h2>
+<p class="note">
+  這兩種寫法都不是官方文件保證的行為，是否有效取決於 Facebook 內建瀏覽器的版本，請用紀錄區確認。
+  跳到系統瀏覽器後，通常還要再點一次 Universal Link 才會進 app。
+</p>
+<a id="outIos" class="btn out" style="display:none" href="x-safari-https://www.linetv.tw/drama/13194">iOS：用 Safari 開啟（x-safari-https）</a>
+<a id="outAndroid" class="btn out" style="display:none" href="intent://www.linetv.tw/drama/13194#Intent;scheme=https;action=android.intent.action.VIEW;end">Android：用預設瀏覽器開啟（intent）</a>
+<p id="outNone" class="note">偵測不到 iOS 或 Android，這區按鈕不顯示。</p>
+
+<h2>2. Universal Link（https）</h2>
 <a class="btn ul" href="https://www.linetv.tw/drama/13194">https://www.linetv.tw/drama/13194</a>
 
-<h2>2. 直接開 scheme（已知能開的戲：13194）</h2>
+<h2>3. 直接開 scheme（已知能開的戲：13194）</h2>
 <p>用來確認 app 本身能不能處理 deeplink。請先在 Safari / Chrome 測，不要在 FB 內建瀏覽器。</p>
-<a class="btn" href="safari://">linetv://drama/13194（正式版）</a>
-<a class="btn alt" href="safari://">linetv-beta://drama/13194（beta 版）</a>
+<a class="btn" href="linetv://drama/13194">linetv://drama/13194（正式版）</a>
+<a class="btn alt" href="linetv-beta://drama/13194">linetv-beta://drama/13194（beta 版）</a>
 
-<h2>3. 待測的戲（23568）</h2>
-<p>若第 2 區能開、這區不能開，代表 23568 本身有問題（下架、不存在、該環境沒有資料），與 Facebook 無關。</p>
-<a class="btn alt" href="safari://">linetv://drama/23568（正式版）</a>
-<a class="btn alt" href="safari://">linetv-beta://drama/23568（beta 版）</a>
+<h2>4. 待測的戲（23568）</h2>
+<p>若第 3 區能開、這區不能開，代表 23568 本身有問題（下架、不存在、該環境沒有資料），與 Facebook 無關。</p>
+<a class="btn alt" href="linetv://drama/23568">linetv://drama/23568（正式版）</a>
+<a class="btn alt" href="linetv-beta://drama/23568">linetv-beta://drama/23568（beta 版）</a>
 <a class="btn alt" href="https://www.linetv.tw/drama/23568">https://www.linetv.tw/drama/23568（universal link）</a>
 
-<h2>4. 自訂網址測試</h2>
+<h2>5. 自訂網址測試</h2>
 <p>
   <input id="path" value="drama/13194" style="width:60%;padding:8px">
   <select id="scheme" style="padding:8px">
@@ -71,9 +82,9 @@
 <h2>測試步驟</h2>
 <ol>
   <li>把這個檔放到公開 https 網址，並改掉 <code>og:url</code> 與 <code>al:ios:app_store_id</code>。</li>
-  <li>先在 Safari / Chrome 點第 2 區按鈕，確認 app 能開戲劇頁；再點第 3 區，確認 23568 本身能不能開。</li>
+  <li>先在 Safari / Chrome 點第 3 區按鈕，確認 app 能開戲劇頁；再點第 4 區，確認 23568 本身能不能開。</li>
   <li>到 Facebook Sharing Debugger 輸入網址，按「抓取新資訊」，確認 <code>al:</code> 標籤有被讀到、沒有警告。</li>
-  <li>貼到 Facebook 貼文或 Messenger，iOS 與 Android 實機分別點。</li>
+  <li>貼到 Facebook 貼文或 Messenger，iOS 與 Android 實機分別點；在內建瀏覽器內先試第 1 區。</li>
   <li>冷啟動時 app 會先跑開機影片與開屏廣告，結束後才會跳轉，請多等幾秒。</li>
   <li>iOS 連 Xcode 看 console 是否出現 <code>deeplink: host:drama</code>；Android 用 <code>adb logcat</code> 看 <code>DeepLinkActivity</code>。</li>
 </ol>
@@ -81,15 +92,26 @@
 <script>
   var ua = navigator.userAgent;
   var inFB = /FBAN|FBAV|FB_IAB/.test(ua);
+  var isIOS = /iPhone|iPad|iPod/.test(ua);
+  var isAndroid = /Android/.test(ua);
+
   document.getElementById('env').textContent = ua + (inFB ? '\n[Facebook 內建瀏覽器]' : '');
   if (inFB) document.getElementById('fbwarn').style.display = 'block';
+  if (isIOS) {
+    document.getElementById('outIos').style.display = 'block';
+    document.getElementById('outNone').style.display = 'none';
+  }
+  if (isAndroid) {
+    document.getElementById('outAndroid').style.display = 'block';
+    document.getElementById('outNone').style.display = 'none';
+  }
 
   var logEl = document.getElementById('log');
   function log(msg) {
     logEl.textContent += '\n' + new Date().toLocaleTimeString() + ' ' + msg;
   }
 
-  // 點擊後若頁面轉為背景，代表 app 被叫起；2 秒內仍可見則多半沒開成功
+  // 點擊後若頁面轉為背景，代表 app 或瀏覽器被叫起；2 秒內仍可見則多半沒成功
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a.btn');
     if (!a) return;
@@ -100,7 +122,7 @@
     log('點擊 ' + href);
     setTimeout(function () {
       document.removeEventListener('visibilitychange', onVis);
-      log(hidden ? '頁面已進入背景：app 可能已被叫起' : '2 秒後頁面仍在前景：可能沒開成功');
+      log(hidden ? '頁面已進入背景：目標可能已被叫起' : '2 秒後頁面仍在前景：可能沒成功');
     }, 2000);
   });
 
