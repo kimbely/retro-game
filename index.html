@@ -38,8 +38,7 @@
 <p>目前環境：</p>
 <div id="env"></div>
 <div id="fbwarn">
-  你正在 Facebook 內建瀏覽器。自訂 scheme（<code>linetv://</code>）在這裡常常沒反應，
-  請先試第 2 區「跳出內建瀏覽器」，或用右上角選單選「在瀏覽器中開啟」。
+  你正在 Facebook 內建瀏覽器。在這裡請先試第 2 區「跳出內建瀏覽器」，或用右上角選單選「在瀏覽器中開啟」。
 </div>
 
 <h2>1. 年度回顧頁</h2>
@@ -64,26 +63,12 @@
   <code>https://www.linetv.tw</code> 關掉 WebView 回首頁 tab；
   <code>/feed/mission</code> 開任務頁；
   <code>/feed/mission#968</code> 定位到該任務卡片；
-  Android App 內的回首頁改用 <code>linetv://home</code>。<br>
+  <br>
   請在 app 內的 WebView 裡的頁面測這些，不是在這個測試頁測。這裡只用來確認 app 以外的情境（Safari、Facebook）點了會怎樣。
 </p>
 <a class="btn ul" href="https://www.linetv.tw">https://www.linetv.tw（首頁）</a>
 <a class="btn ul" href="https://www.linetv.tw/feed/mission">https://www.linetv.tw/feed/mission（任務頁）</a>
 <a class="btn ul" href="https://www.linetv.tw/feed/mission#968">https://www.linetv.tw/feed/mission#968（任務卡片）</a>
-<a class="btn" href="linetv://home">linetv://home（正式版，Android 首頁）</a>
-<a class="btn alt" href="linetv-beta://home">linetv-beta://home（beta／staging build）</a>
-<a class="btn" href="linetv://feed/mission#968">linetv://feed/mission#968（正式版）</a>
-<a class="btn alt" href="linetv-beta://feed/mission#968">linetv-beta://feed/mission#968（beta／staging build）</a>
-
-<h2>4. 自訂網址測試</h2>
-<p>
-  <input id="path" type="text" value="home" style="width:55%;display:inline-block">
-  <select id="scheme" style="padding:8px">
-    <option>linetv</option>
-    <option>linetv-beta</option>
-  </select>
-  <button id="go" style="padding:8px 12px">開啟</button>
-</p>
 
 <h2>紀錄</h2>
 <div id="log">（點上面按鈕後，這裡會記錄是否離開頁面）</div>
@@ -177,12 +162,6 @@
       if (!document.hidden) log('2 秒後仍在前景：自動跳出沒成功，請按第 2 區按鈕或用右上角選單「在瀏覽器中開啟」');
     }, 2500);
   }
-
-  document.getElementById('go').addEventListener('click', function () {
-    var url = document.getElementById('scheme').value + '://' + document.getElementById('path').value.replace(/^\/+/, '');
-    log('跳轉 ' + url);
-    location.href = url;
-  });
 </script>
 </body>
 </html>
