@@ -121,7 +121,7 @@
     recapLink.href = u.href;
     outIos.href = 'x-safari-https://' + u.host + u.pathname + u.search + u.hash;
     outAndroid.href = 'intent://' + u.host + u.pathname + u.search + u.hash +
-      '#Intent;scheme=https;action=android.intent.action.VIEW;end';
+      '#Intent;scheme=https;action=android.intent.action.VIEW;S.browser_fallback_url=' + encodeURIComponent(u.href) + ';end';
   }
   recapInput.addEventListener('input', refresh);
   refresh();
@@ -148,6 +148,19 @@
       log(hidden ? '頁面已進入背景：目標可能已被叫起' : '2 秒後頁面仍在前景：可能沒成功');
     }, 2000);
   });
+
+  // 在 Facebook 內建瀏覽器載入時，自動嘗試跳出到外部瀏覽器開年度回顧。
+  // 每個分頁只試一次（sessionStorage），避免失敗時反覆重新導向。
+  // 這不是官方保證的行為：失敗時頁面會停留，請改按第 2 區的按鈕。
+  if (inFB && (isIOS || isAndroid) && !sessionStorage.getItem('autoOut')) {
+    sessionStorage.setItem('autoOut', '1');
+    var target = isIOS ? outIos.href : outAndroid.href;
+    log('Facebook 內建瀏覽器：自動嘗試跳出 ' + target);
+    setTimeout(function () { location.href = target; }, 300);
+    setTimeout(function () {
+      if (!document.hidden) log('2 秒後仍在前景：自動跳出沒成功，請按第 2 區按鈕或用右上角選單「在瀏覽器中開啟」');
+    }, 2500);
+  }
 
   document.getElementById('go').addEventListener('click', function () {
     var url = document.getElementById('scheme').value + '://' + document.getElementById('path').value.replace(/^\/+/, '');
