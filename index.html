@@ -11,14 +11,14 @@
 <meta property="og:description" content="測試從 Facebook 開啟 LINE TV app" />
 <meta property="og:url" content="https://REPLACE_WITH_YOUR_HOST/index.html" />
 
-<!-- Facebook App Links：測 beta 版時把 scheme 換成 linetv-beta -->
-<meta property="al:ios:url" content="linetv://drama/23568" />
+<!-- Facebook App Links：預設用已知能開的 13194；測 beta 版時把 scheme 換成 linetv-beta -->
+<meta property="al:ios:url" content="linetv://drama/13194" />
 <meta property="al:ios:app_store_id" content="REPLACE_WITH_APP_STORE_ID" />
 <meta property="al:ios:app_name" content="LINE TV" />
-<meta property="al:android:url" content="linetv://drama/23568" />
+<meta property="al:android:url" content="linetv://drama/13194" />
 <meta property="al:android:package" content="com.chocolabs.app.chocotv" />
 <meta property="al:android:app_name" content="LINE TV" />
-<meta property="al:web:url" content="https://www.linetv.tw/drama/23568" />
+<meta property="al:web:url" content="https://www.linetv.tw/drama/13194" />
 
 <style>
   body { font-family: -apple-system, sans-serif; max-width: 560px; margin: 24px auto; padding: 0 16px; line-height: 1.6; }
@@ -42,20 +42,22 @@
 </div>
 
 <h2>1. Universal Link（https，建議從 Facebook 用這個）</h2>
-<a class="btn ul" href="https://www.linetv.tw/drama/23568">https://www.linetv.tw/drama/23568</a>
+<a class="btn ul" href="https://www.linetv.tw/drama/13194">https://www.linetv.tw/drama/13194</a>
 
-<h2>2. 直接開 scheme（不經 Facebook 流程）</h2>
+<h2>2. 直接開 scheme（已知能開的戲：13194）</h2>
 <p>用來確認 app 本身能不能處理 deeplink。請先在 Safari / Chrome 測，不要在 FB 內建瀏覽器。</p>
-<a class="btn" href="linetv://drama/23568">linetv://drama/23568（正式版）</a>
-<a class="btn alt" href="linetv-beta://drama/23568">linetv-beta://drama/23568（beta 版）</a>
+<a class="btn" href="linetv://drama/13194">linetv://drama/13194（正式版）</a>
+<a class="btn alt" href="linetv-beta://drama/13194">linetv-beta://drama/13194（beta 版）</a>
 
-<h2>3. 對照組（已知能開）</h2>
-<a class="btn alt" href="linetv://drama/13194">linetv://drama/13194</a>
-<a class="btn alt" href="https://www.linetv.tw/drama/13194">https://www.linetv.tw/drama/13194（universal link）</a>
+<h2>3. 待測的戲（23568）</h2>
+<p>若第 2 區能開、這區不能開，代表 23568 本身有問題（下架、不存在、該環境沒有資料），與 Facebook 無關。</p>
+<a class="btn alt" href="linetv://drama/23568">linetv://drama/23568（正式版）</a>
+<a class="btn alt" href="linetv-beta://drama/23568">linetv-beta://drama/23568（beta 版）</a>
+<a class="btn alt" href="https://www.linetv.tw/drama/23568">https://www.linetv.tw/drama/23568（universal link）</a>
 
 <h2>4. 自訂網址測試</h2>
 <p>
-  <input id="path" value="drama/23568" style="width:60%;padding:8px">
+  <input id="path" value="drama/13194" style="width:60%;padding:8px">
   <select id="scheme" style="padding:8px">
     <option>linetv</option>
     <option>linetv-beta</option>
@@ -69,9 +71,10 @@
 <h2>測試步驟</h2>
 <ol>
   <li>把這個檔放到公開 https 網址，並改掉 <code>og:url</code> 與 <code>al:ios:app_store_id</code>。</li>
-  <li>先在 Safari / Chrome 點第 2 區的按鈕，確認 app 本身能開戲劇頁。</li>
+  <li>先在 Safari / Chrome 點第 2 區按鈕，確認 app 能開戲劇頁；再點第 3 區，確認 23568 本身能不能開。</li>
   <li>到 Facebook Sharing Debugger 輸入網址，按「抓取新資訊」，確認 <code>al:</code> 標籤有被讀到、沒有警告。</li>
   <li>貼到 Facebook 貼文或 Messenger，iOS 與 Android 實機分別點。</li>
+  <li>冷啟動時 app 會先跑開機影片與開屏廣告，結束後才會跳轉，請多等幾秒。</li>
   <li>iOS 連 Xcode 看 console 是否出現 <code>deeplink: host:drama</code>；Android 用 <code>adb logcat</code> 看 <code>DeepLinkActivity</code>。</li>
 </ol>
 
