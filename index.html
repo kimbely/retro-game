@@ -11,7 +11,7 @@
 <meta property="og:description" content="測試從 Facebook 開啟 LINE TV app" />
 <meta property="og:url" content="https://REPLACE_WITH_YOUR_HOST/index.html" />
 
-<!-- Facebook App Links：把 scheme 換成 linetv-beta 可測 beta 版 -->
+<!-- Facebook App Links：測 beta 版時把 scheme 換成 linetv-beta -->
 <meta property="al:ios:url" content="linetv://drama/23568" />
 <meta property="al:ios:app_store_id" content="REPLACE_WITH_APP_STORE_ID" />
 <meta property="al:ios:app_name" content="LINE TV" />
@@ -24,34 +24,88 @@
   body { font-family: -apple-system, sans-serif; max-width: 560px; margin: 24px auto; padding: 0 16px; line-height: 1.6; }
   a.btn { display: block; padding: 14px; margin: 10px 0; background: #00c473; color: #fff; text-align: center; border-radius: 8px; text-decoration: none; }
   a.btn.alt { background: #555; }
+  a.btn.ul { background: #0a6cff; }
   code { background: #eee; padding: 2px 4px; border-radius: 4px; word-break: break-all; }
-  #env { background: #f5f5f5; padding: 10px; border-radius: 8px; font-size: 14px; }
+  #env { background: #f5f5f5; padding: 10px; border-radius: 8px; font-size: 14px; white-space: pre-wrap; word-break: break-all; }
+  #fbwarn { display: none; background: #fff3cd; border: 1px solid #ffc107; padding: 10px; border-radius: 8px; margin: 12px 0; }
+  #log { background: #111; color: #0f0; padding: 10px; border-radius: 8px; font-size: 13px; min-height: 40px; white-space: pre-wrap; }
 </style>
 </head>
 <body>
 <h1>App Links 測試頁</h1>
+
 <p>目前環境：</p>
 <div id="env"></div>
+<div id="fbwarn">
+  你正在 Facebook 內建瀏覽器。自訂 scheme（<code>linetv://</code>）在這裡常常沒反應，
+  請改點「Universal Link」按鈕，或用右上角選單選「在瀏覽器中開啟」。
+</div>
 
-<h2>直接開 scheme（不經 Facebook）</h2>
-<p>用來確認 app 本身能不能處理 deeplink。</p>
-<a class="btn" href="linetv://drama/23568">linetv://webview (正式版)</a>
-<a class="btn alt" href="linetv-beta://drama/23568">linetv-beta://webview (beta 版)</a>
+<h2>1. Universal Link（https，建議從 Facebook 用這個）</h2>
+<a class="btn ul" href="https://www.linetv.tw/drama/23568">https://www.linetv.tw/drama/23568</a>
 
-<h2>對照組（已知能開）</h2>
+<h2>2. 直接開 scheme（不經 Facebook 流程）</h2>
+<p>用來確認 app 本身能不能處理 deeplink。請先在 Safari / Chrome 測，不要在 FB 內建瀏覽器。</p>
+<a class="btn" href="linetv://drama/23568">linetv://drama/23568（正式版）</a>
+<a class="btn alt" href="linetv-beta://drama/23568">linetv-beta://drama/23568（beta 版）</a>
+
+<h2>3. 對照組（已知能開）</h2>
 <a class="btn alt" href="linetv://drama/13194">linetv://drama/13194</a>
-<a class="btn alt" href="https://www.linetv.tw/drama/13194">https://www.linetv.tw/drama/13194 (universal link)</a>
+<a class="btn alt" href="https://www.linetv.tw/drama/13194">https://www.linetv.tw/drama/13194（universal link）</a>
+
+<h2>4. 自訂網址測試</h2>
+<p>
+  <input id="path" value="drama/23568" style="width:60%;padding:8px">
+  <select id="scheme" style="padding:8px">
+    <option>linetv</option>
+    <option>linetv-beta</option>
+  </select>
+  <button id="go" style="padding:8px 12px">開啟</button>
+</p>
+
+<h2>紀錄</h2>
+<div id="log">（點上面按鈕後，這裡會記錄是否離開頁面）</div>
 
 <h2>測試步驟</h2>
 <ol>
-  <li>把這個檔放到公開 https 網址，並改掉上方 <code>og:url</code> 與 <code>app_store_id</code>。</li>
-  <li>到 Facebook Sharing Debugger 輸入網址，按「抓取新資訊」，確認 al: 標籤有被讀到。</li>
-  <li>貼到 Facebook 貼文或 Messenger，用 iOS 與 Android 實機分別點。</li>
+  <li>把這個檔放到公開 https 網址，並改掉 <code>og:url</code> 與 <code>al:ios:app_store_id</code>。</li>
+  <li>先在 Safari / Chrome 點第 2 區的按鈕，確認 app 本身能開戲劇頁。</li>
+  <li>到 Facebook Sharing Debugger 輸入網址，按「抓取新資訊」，確認 <code>al:</code> 標籤有被讀到、沒有警告。</li>
+  <li>貼到 Facebook 貼文或 Messenger，iOS 與 Android 實機分別點。</li>
+  <li>iOS 連 Xcode 看 console 是否出現 <code>deeplink: host:drama</code>；Android 用 <code>adb logcat</code> 看 <code>DeepLinkActivity</code>。</li>
 </ol>
 
 <script>
-  document.getElementById('env').textContent = navigator.userAgent +
-    (/FBAN|FBAV|FB_IAB/.test(navigator.userAgent) ? '\n[Facebook 內建瀏覽器]' : '');
+  var ua = navigator.userAgent;
+  var inFB = /FBAN|FBAV|FB_IAB/.test(ua);
+  document.getElementById('env').textContent = ua + (inFB ? '\n[Facebook 內建瀏覽器]' : '');
+  if (inFB) document.getElementById('fbwarn').style.display = 'block';
+
+  var logEl = document.getElementById('log');
+  function log(msg) {
+    logEl.textContent += '\n' + new Date().toLocaleTimeString() + ' ' + msg;
+  }
+
+  // 點擊後若頁面轉為背景，代表 app 被叫起；2 秒內仍可見則多半沒開成功
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.btn');
+    if (!a) return;
+    var href = a.getAttribute('href');
+    var hidden = false;
+    var onVis = function () { if (document.hidden) hidden = true; };
+    document.addEventListener('visibilitychange', onVis);
+    log('點擊 ' + href);
+    setTimeout(function () {
+      document.removeEventListener('visibilitychange', onVis);
+      log(hidden ? '頁面已進入背景：app 可能已被叫起' : '2 秒後頁面仍在前景：可能沒開成功');
+    }, 2000);
+  });
+
+  document.getElementById('go').addEventListener('click', function () {
+    var url = document.getElementById('scheme').value + '://' + document.getElementById('path').value.replace(/^\/+/, '');
+    log('跳轉 ' + url);
+    location.href = url;
+  });
 </script>
 </body>
 </html>
