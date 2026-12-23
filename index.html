@@ -3,72 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LINE TV App Links 測試頁</title>
+<title>LINE TV 年度回顧 連結測試頁</title>
 
 <!-- Open Graph：Facebook 分享預覽 -->
 <meta property="og:type" content="website" />
-<meta property="og:title" content="LINE TV App Links 測試頁" />
-<meta property="og:description" content="測試從 Facebook 開啟 LINE TV app" />
+<meta property="og:title" content="LINE TV 年度回顧 連結測試頁" />
+<meta property="og:description" content="測試從 Facebook 開啟年度回顧，以及從活動頁回 LINE TV app" />
 <meta property="og:url" content="https://REPLACE_WITH_YOUR_HOST/index.html" />
 
-<!-- Facebook App Links：預設用已知能開的 13194；測 beta 版時把 scheme 換成 linetv-beta -->
-<meta property="al:ios:url" content="linetv://drama/13194" />
-<meta property="al:ios:app_store_id" content="REPLACE_WITH_APP_STORE_ID" />
-<meta property="al:ios:app_name" content="LINE TV" />
-<meta property="al:android:url" content="linetv://drama/13194" />
-<meta property="al:android:package" content="com.chocolabs.app.chocotv" />
-<meta property="al:android:app_name" content="LINE TV" />
-<meta property="al:web:url" content="https://www.linetv.tw/drama/13194" />
+<!--
+  年度回顧沒有專屬 app deeplink，它是 WebView 活動頁，所以不放 al:ios:url / al:android:url。
+  al:web:url 指向測試網址；正式網址確定後再換。
+-->
+<meta property="al:web:url" content="https://uat0.linetv.tw/2026-annual-recap" />
 
 <style>
   body { font-family: -apple-system, sans-serif; max-width: 560px; margin: 24px auto; padding: 0 16px; line-height: 1.6; }
-  a.btn { display: block; padding: 14px; margin: 10px 0; background: #00c473; color: #fff; text-align: center; border-radius: 8px; text-decoration: none; }
+  a.btn { display: block; padding: 14px; margin: 10px 0; background: #00c473; color: #fff; text-align: center; border-radius: 8px; text-decoration: none; word-break: break-all; }
   a.btn.alt { background: #555; }
   a.btn.ul { background: #0a6cff; }
   a.btn.out { background: #e67e22; }
+  a.btn.recap { background: #7b3fe4; }
   code { background: #eee; padding: 2px 4px; border-radius: 4px; word-break: break-all; }
   #env { background: #f5f5f5; padding: 10px; border-radius: 8px; font-size: 14px; white-space: pre-wrap; word-break: break-all; }
   #fbwarn { display: none; background: #fff3cd; border: 1px solid #ffc107; padding: 10px; border-radius: 8px; margin: 12px 0; }
   #log { background: #111; color: #0f0; padding: 10px; border-radius: 8px; font-size: 13px; min-height: 40px; white-space: pre-wrap; }
   .note { font-size: 14px; color: #666; }
+  input[type=text] { width: 100%; box-sizing: border-box; padding: 8px; }
 </style>
 </head>
 <body>
-<h1>App Links 測試頁</h1>
+<h1>年度回顧 連結測試頁</h1>
 
 <p>目前環境：</p>
 <div id="env"></div>
 <div id="fbwarn">
   你正在 Facebook 內建瀏覽器。自訂 scheme（<code>linetv://</code>）在這裡常常沒反應，
-  請先試第 1 區「跳出內建瀏覽器」，或用右上角選單選「在瀏覽器中開啟」。
+  請先試第 2 區「跳出內建瀏覽器」，或用右上角選單選「在瀏覽器中開啟」。
 </div>
 
-<h2>1. 跳出內建瀏覽器（依平台自動顯示）</h2>
+<h2>1. 年度回顧頁</h2>
+<p class="note">
+  測試網址：<code>https://uat0.linetv.tw/2026-annual-recap</code>。正式網址我沒有找到文件記載，
+  確定後請在下方欄位換掉。可在這裡改成其他網址。
+</p>
+<input type="text" id="recapUrl" value="https://uat0.linetv.tw/2026-annual-recap">
+<a id="recapLink" class="btn recap" href="https://uat0.linetv.tw/2026-annual-recap">開啟年度回顧頁</a>
+
+<h2>2. 跳出內建瀏覽器（依平台自動顯示）</h2>
 <p class="note">
   這兩種寫法都不是官方文件保證的行為，是否有效取決於 Facebook 內建瀏覽器的版本，請用紀錄區確認。
-  跳到系統瀏覽器後，通常還要再點一次 Universal Link 才會進 app。
 </p>
-<a id="outIos" class="btn out" style="display:none" href="x-safari-https://www.linetv.tw/drama/13194">iOS：用 Safari 開啟（x-safari-https）</a>
-<a id="outAndroid" class="btn out" style="display:none" href="intent://www.linetv.tw/drama/13194#Intent;scheme=https;action=android.intent.action.VIEW;end">Android：用預設瀏覽器開啟（intent）</a>
+<a id="outIos" class="btn out" style="display:none" href="#">iOS：用 Safari 開啟年度回顧（x-safari-https）</a>
+<a id="outAndroid" class="btn out" style="display:none" href="#">Android：用預設瀏覽器開啟年度回顧（intent）</a>
 <p id="outNone" class="note">偵測不到 iOS 或 Android，這區按鈕不顯示。</p>
 
-<h2>2. Universal Link（https）</h2>
-<a class="btn ul" href="https://www.linetv.tw/drama/13194">https://www.linetv.tw/drama/13194</a>
+<h2>3. 活動頁內「回 App」的連結（模擬年度回顧頁裡的按鈕）</h2>
+<p class="note">
+  預期行為依該 task 的決議 D5、D14：<br>
+  <code>https://www.linetv.tw</code> 關掉 WebView 回首頁 tab；
+  <code>/feed/mission</code> 開任務頁；
+  <code>/feed/mission#968</code> 定位到該任務卡片；
+  Android App 內的回首頁改用 <code>linetv://home</code>。<br>
+  請在 app 內的 WebView 裡的頁面測這些，不是在這個測試頁測。這裡只用來確認 app 以外的情境（Safari、Facebook）點了會怎樣。
+</p>
+<a class="btn ul" href="https://www.linetv.tw">https://www.linetv.tw（首頁）</a>
+<a class="btn ul" href="https://www.linetv.tw/feed/mission">https://www.linetv.tw/feed/mission（任務頁）</a>
+<a class="btn ul" href="https://www.linetv.tw/feed/mission#968">https://www.linetv.tw/feed/mission#968（任務卡片）</a>
+<a class="btn" href="linetv://home">linetv://home（正式版，Android 首頁）</a>
+<a class="btn alt" href="linetv-beta://home">linetv-beta://home（beta／staging build）</a>
+<a class="btn" href="linetv://feed/mission#968">linetv://feed/mission#968（正式版）</a>
+<a class="btn alt" href="linetv-beta://feed/mission#968">linetv-beta://feed/mission#968（beta／staging build）</a>
 
-<h2>3. 直接開 scheme（已知能開的戲：13194）</h2>
-<p>用來確認 app 本身能不能處理 deeplink。請先在 Safari / Chrome 測，不要在 FB 內建瀏覽器。</p>
-<a class="btn" href="linetv://drama/13194">linetv://drama/13194（正式版）</a>
-<a class="btn alt" href="linetv-beta://drama/13194">linetv-beta://drama/13194（beta 版）</a>
-
-<h2>4. 待測的戲（23568）</h2>
-<p>若第 3 區能開、這區不能開，代表 23568 本身有問題（下架、不存在、該環境沒有資料），與 Facebook 無關。</p>
-<a class="btn alt" href="linetv://drama/23568">linetv://drama/23568（正式版）</a>
-<a class="btn alt" href="linetv-beta://drama/23568">linetv-beta://drama/23568（beta 版）</a>
-<a class="btn alt" href="https://www.linetv.tw/drama/23568">https://www.linetv.tw/drama/23568（universal link）</a>
-
-<h2>5. 自訂網址測試</h2>
+<h2>4. 自訂網址測試</h2>
 <p>
-  <input id="path" value="drama/13194" style="width:60%;padding:8px">
+  <input id="path" type="text" value="home" style="width:55%;display:inline-block">
   <select id="scheme" style="padding:8px">
     <option>linetv</option>
     <option>linetv-beta</option>
@@ -81,12 +90,12 @@
 
 <h2>測試步驟</h2>
 <ol>
-  <li>把這個檔放到公開 https 網址，並改掉 <code>og:url</code> 與 <code>al:ios:app_store_id</code>。</li>
-  <li>先在 Safari / Chrome 點第 3 區按鈕，確認 app 能開戲劇頁；再點第 4 區，確認 23568 本身能不能開。</li>
-  <li>到 Facebook Sharing Debugger 輸入網址，按「抓取新資訊」，確認 <code>al:</code> 標籤有被讀到、沒有警告。</li>
-  <li>貼到 Facebook 貼文或 Messenger，iOS 與 Android 實機分別點；在內建瀏覽器內先試第 1 區。</li>
-  <li>冷啟動時 app 會先跑開機影片與開屏廣告，結束後才會跳轉，請多等幾秒。</li>
-  <li>iOS 連 Xcode 看 console 是否出現 <code>deeplink: host:drama</code>；Android 用 <code>adb logcat</code> 看 <code>DeepLinkActivity</code>。</li>
+  <li>把這個檔放到公開 https 網址，並改掉 <code>og:url</code>。</li>
+  <li>先在 Safari / Chrome 點第 1 區，確認年度回顧頁能載入。</li>
+  <li>到 Facebook Sharing Debugger 輸入這個測試頁網址，按「抓取新資訊」，確認 OG 標籤有被讀到。</li>
+  <li>貼到 Facebook 貼文或 Messenger，iOS 與 Android 實機分別點；在內建瀏覽器內先試第 2 區。</li>
+  <li>第 3 區的連結要在 app 內開啟的年度回顧 WebView 裡測，結果對照 D5、D14。Android 的 <code>linetv://home</code> 在 task 中標示上線前需實機確認。</li>
+  <li>iOS 連 Xcode、Android 用 <code>adb logcat</code> 看 deeplink 是否被處理。</li>
 </ol>
 
 <script>
@@ -97,14 +106,28 @@
 
   document.getElementById('env').textContent = ua + (inFB ? '\n[Facebook 內建瀏覽器]' : '');
   if (inFB) document.getElementById('fbwarn').style.display = 'block';
-  if (isIOS) {
-    document.getElementById('outIos').style.display = 'block';
-    document.getElementById('outNone').style.display = 'none';
+
+  var recapInput = document.getElementById('recapUrl');
+  var recapLink = document.getElementById('recapLink');
+  var outIos = document.getElementById('outIos');
+  var outAndroid = document.getElementById('outAndroid');
+  var outNone = document.getElementById('outNone');
+
+  // 依輸入的網址更新所有跟年度回顧頁有關的連結
+  function refresh() {
+    var raw = recapInput.value.trim();
+    var u;
+    try { u = new URL(raw); } catch (e) { return; }
+    recapLink.href = u.href;
+    outIos.href = 'x-safari-https://' + u.host + u.pathname + u.search + u.hash;
+    outAndroid.href = 'intent://' + u.host + u.pathname + u.search + u.hash +
+      '#Intent;scheme=https;action=android.intent.action.VIEW;end';
   }
-  if (isAndroid) {
-    document.getElementById('outAndroid').style.display = 'block';
-    document.getElementById('outNone').style.display = 'none';
-  }
+  recapInput.addEventListener('input', refresh);
+  refresh();
+
+  if (isIOS) { outIos.style.display = 'block'; outNone.style.display = 'none'; }
+  if (isAndroid) { outAndroid.style.display = 'block'; outNone.style.display = 'none'; }
 
   var logEl = document.getElementById('log');
   function log(msg) {
